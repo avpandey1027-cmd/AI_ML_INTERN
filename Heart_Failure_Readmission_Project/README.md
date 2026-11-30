@@ -305,7 +305,7 @@ Heart_Failure_Readmission_Project/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/avpandey1027-cmd/AI_ML_INTERN.git
 ```
 
 ### Step 2: Navigate to the Project Folder
@@ -349,7 +349,7 @@ python 06_extra_experiments.py
 
 ## 17. GitHub Repository
 
-**Repository Link:** YOUR_GITHUB_REPOSITORY_URL
+**Repository Link:** https://github.com/avpandey1027-cmd/AI_ML_INTERN.git
 
 ## 18. Author
 

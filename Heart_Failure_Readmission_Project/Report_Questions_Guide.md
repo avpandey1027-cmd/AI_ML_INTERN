@@ -267,7 +267,7 @@ The following CSV files contain the numerical results:
 
 ## GitHub Repository
 
-GitHub Repository Link: YOUR_GITHUB_REPOSITORY_URL
+GitHub Repository Link: https://github.com/avpandey1027-cmd/AI_ML_INTERN.git
 
 ## Author
 
