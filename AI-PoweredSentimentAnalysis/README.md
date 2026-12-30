@@ -7,6 +7,27 @@ The application uses Natural Language Processing (NLP), TF-IDF feature extractio
 
 This project was developed as part of the Month 2 AI/ML Internship at 3Skill Intern Growth.
 
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Flask](https://img.shields.io/badge/Flask-Backend-black)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange)
+![Frontend](https://img.shields.io/badge/Frontend-Vercel-black)
+![Backend](https://img.shields.io/badge/Backend-Render-purple)
+![Status](https://img.shields.io/badge/Status-Deployed-green)
+
+---
+
+## Live Demo
+
+| Component | Live URL |
+|---|---|
+| Frontend Application | [Open Live Website](https://ai-powered-sentiment-analysis-two.vercel.app/) |
+| Backend REST API | [Open Backend API](https://ai-powered-sentiment-analysis-mb0f.onrender.com/) |
+| API Health Check | [Check API Health](https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/health) |
+
+The frontend is deployed on Vercel, and the Flask backend with the trained machine learning model is deployed on Render.
+
+**Note:** Depending on the Render service plan, the backend may take longer to respond after a period of inactivity due to cold-start behavior.
+
 ---
 
 ## 1. Project Overview
@@ -26,7 +47,7 @@ This project automates sentiment analysis using machine learning and provides an
 - Evaluate the model using internal and external test datasets.
 - Develop a REST API for real-time sentiment prediction.
 - Build a responsive and user-friendly web interface.
-- Prepare the application for cloud deployment.
+- Deploy the frontend and backend on cloud platforms.
 
 ---
 
@@ -52,7 +73,7 @@ This project automates sentiment analysis using machine learning and provides an
 - Dataset distribution visualization.
 - Internal and external confusion matrices.
 - REST API input validation and error handling.
-- Cloud deployment configuration.
+- Cloud-based frontend and backend deployment.
 
 ---
 
@@ -69,7 +90,7 @@ This project automates sentiment analysis using machine learning and provides an
 | REST API | Flask REST Endpoints |
 | Cross-Origin Requests | Flask-CORS |
 | Model Serialization | Joblib |
-| Frontend | HTML5, CSS3, JavaScript |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Production Server | Gunicorn |
 | Version Control | Git, GitHub |
 | Backend Deployment | Render |
@@ -91,62 +112,77 @@ flowchart TD
     F --> G[Hyperparameter Tuning]
     G --> H[Final Logistic Regression Model]
     H --> I[Serialized Joblib Pipeline]
-    I --> J[Flask REST API]
+    I --> J[Flask REST API on Render]
     K[External Test Dataset] --> L[Shared Text Preprocessing]
     L --> M[External Model Evaluation]
     I --> M
-    N[HTML CSS JavaScript Frontend] --> J
+    N[Frontend on Vercel] --> J
     J --> O[Shared Text Preprocessing]
     O --> P[Sentiment Prediction]
     I --> P
     P --> N
 ```
 
+### Application Workflow
+
+1. The user enters a customer review through the web interface.
+2. The frontend sends an HTTP POST request to the Flask backend.
+3. The backend validates and preprocesses the review.
+4. The TF-IDF vectorizer converts the cleaned text into numerical features.
+5. The trained Logistic Regression model predicts the sentiment.
+6. The backend returns the predicted sentiment, confidence score, and class probabilities.
+7. The frontend displays the prediction results.
+
 ---
 
 ## 5. Project Structure
 
+This project is maintained inside the AI_ML_Intern GitHub repository.
+
 ```text
-AI-PoweredSentimentAnalysis/
-│
-├── backend/
-│   ├── app.py
-│   ├── train.py
-│   ├── evaluate_external.py
-│   ├── preprocessing.py
-│   └── requirements.txt
-│
-├── data/
-│   ├── reviews.csv
-│   └── external_test.csv
-│
-├── frontend/
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js
-│   └── config.js
-│
-├── models/
-│   └── sentiment_pipeline.joblib
-│
-├── notebooks/
-│   └── sentiment_analysis.ipynb
-│
-├── reports/
-│   ├── evaluation_report.md
-│   ├── metrics.json
-│   ├── confusion_matrix.png
-│   ├── dataset_distribution.png
-│   ├── external_evaluation.json
-│   ├── external_predictions.csv
-│   ├── external_confusion_matrix.png
-│   └── external_evaluation_report.md
+AI_ML_Intern/
 │
 ├── .gitignore
-├── requirements.txt
-├── render.yaml
-├── vercel.json
-└── README.md
+│
+└── AI-PoweredSentimentAnalysis/
+    │
+    ├── backend/
+    │   ├── app.py
+    │   ├── train.py
+    │   ├── evaluate_external.py
+    │   ├── preprocessing.py
+    │   └── requirements.txt
+    │
+    ├── data/
+    │   ├── reviews.csv
+    │   └── external_test.csv
+    │
+    ├── frontend/
+    │   ├── index.html
+    │   ├── styles.css
+    │   ├── script.js
+    │   └── config.js
+    │
+    ├── models/
+    │   └── sentiment_pipeline.joblib
+    │
+    ├── notebooks/
+    │   └── sentiment_analysis.ipynb
+    │
+    ├── reports/
+    │   ├── evaluation_report.md
+    │   ├── metrics.json
+    │   ├── confusion_matrix.png
+    │   ├── dataset_distribution.png
+    │   ├── external_evaluation.json
+    │   ├── external_predictions.csv
+    │   ├── external_confusion_matrix.png
+    │   └── external_evaluation_report.md
+    │
+    ├── requirements.txt
+    ├── render.yaml
+    ├── vercel.json
+    └── README.md
 ```
 
 ### Important Files
@@ -171,7 +207,7 @@ AI-PoweredSentimentAnalysis/
 
 ## 6. Dataset Information
 
-The original dataset contains 10,000 customer reviews with three sentiment categories.
+The original dataset contains 10,000 customer review records with three sentiment categories.
 
 ### Dataset Columns
 
@@ -277,7 +313,7 @@ THIS Product is AMAZING!!! https://example.com
 this product is amazing!!!
 ```
 
-Shared preprocessing ensures that training and live API predictions follow the same text normalization logic.
+Shared preprocessing ensures that training, external evaluation, and live API predictions follow the same text normalization logic.
 
 ---
 
@@ -311,19 +347,38 @@ The TF-IDF vectorizer is fitted on training data through a scikit-learn pipeline
 
 ## 9. Machine Learning Models
 
-The following machine learning algorithms were trained and compared:
+The following machine learning algorithms were trained and compared.
 
 ### Logistic Regression
 
 A supervised classification algorithm that estimates class probabilities and predicts sentiment categories.
 
+Advantages:
+
+- Efficient for text classification.
+- Supports multiclass classification.
+- Provides class probability estimates.
+- Suitable for sparse TF-IDF features.
+
 ### Linear Support Vector Machine
 
 A classification algorithm that identifies decision boundaries between sentiment classes.
 
+Advantages:
+
+- Effective for high-dimensional text features.
+- Suitable for sparse datasets.
+- Strong classification performance.
+
 ### Multinomial Naive Bayes
 
 A probabilistic classification algorithm commonly used for text classification tasks.
+
+Advantages:
+
+- Computationally efficient.
+- Suitable for non-negative text features.
+- Provides a useful baseline for text classification.
 
 ---
 
@@ -359,6 +414,8 @@ The candidate models were evaluated using three-fold cross-validation with macro
 | Multinomial Naive Bayes | 0.9751 | 1.0000 | 1.0000 |
 
 Logistic Regression was selected for the final pipeline because it provides class probability estimates suitable for the application's confidence and probability visualization features.
+
+Although Linear SVM achieved a slightly higher initial cross-validation score, Logistic Regression was selected based on its probability estimation capability and comparable classification performance.
 
 ---
 
@@ -522,7 +579,7 @@ The difference between internal and external evaluation results indicates that t
 
 Negative sentiment classification requires particular improvement because its external recall is only 40%.
 
-The limited number of unique training reviews may restrict the model's ability to understand unfamiliar vocabulary, complex expressions, and diverse sentiment patterns.
+The limited number of unique training reviews may restrict the model's ability to classify unfamiliar vocabulary, complex expressions, and diverse sentiment patterns.
 
 The external dataset consists of AI-generated examples rather than independently collected real customer reviews. Therefore, the external accuracy of 70% should be interpreted as a preliminary evaluation result rather than a verified real-world accuracy estimate.
 
@@ -538,14 +595,14 @@ models/sentiment_pipeline.joblib
 
 The saved pipeline contains:
 
-- Fitted TF-IDF vectorizer
-- Trained Logistic Regression classifier
+- Fitted TF-IDF vectorizer.
+- Trained Logistic Regression classifier.
 
 The shared text preprocessing function is applied before passing reviews into the serialized pipeline.
 
 The Flask API loads the saved pipeline instead of retraining the model for every prediction request.
 
-This reduces API startup and prediction overhead.
+This allows the trained model to be reused for local and cloud-based predictions without repeating the training process.
 
 ---
 
@@ -553,10 +610,18 @@ This reduces API startup and prediction overhead.
 
 The backend provides REST endpoints using Flask.
 
-### Base URL
+### Base URLs
+
+**Local Development:**
 
 ```text
 http://127.0.0.1:5000
+```
+
+**Production:**
+
+```text
+https://ai-powered-sentiment-analysis-mb0f.onrender.com
 ```
 
 ### API Endpoints
@@ -571,6 +636,12 @@ http://127.0.0.1:5000
 
 Checks whether the backend service is running and the trained model can be loaded.
 
+**Production endpoint:**
+
+```text
+https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/health
+```
+
 **Example response:**
 
 ```json
@@ -583,6 +654,12 @@ Checks whether the backend service is running and the trained model can be loade
 ### POST /api/predict
 
 Accepts customer review text and returns the predicted sentiment, confidence score, and class probabilities.
+
+**Production endpoint:**
+
+```text
+https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/predict
+```
 
 **Request headers:**
 
@@ -598,7 +675,7 @@ Content-Type: application/json
 }
 ```
 
-**Actual tested response:**
+**Actual locally tested response:**
 
 ```json
 {
@@ -689,7 +766,7 @@ Both requests returned identical sentiment predictions and probabilities.
 
 This verifies preprocessing consistency for the tested review.
 
-### API Testing Status
+### Local API Testing Status
 
 | Test | Status |
 |---|---|
@@ -699,6 +776,24 @@ This verifies preprocessing consistency for the tested review.
 | Cleaned review prediction | Passed |
 | Prediction consistency | Passed |
 | URL-only review validation | Passed |
+
+### Live Application Testing
+
+The deployed application was manually tested using customer review inputs.
+
+The frontend successfully returned sentiment predictions from the backend. However, some negative and mixed-sentiment reviews were incorrectly classified.
+
+### Observed Misclassification Example
+
+| Description | Result |
+|---|---|
+| Input review | The dilevery was good but product was very harmful |
+| Expected overall sentiment | Negative |
+| Predicted sentiment | Positive |
+
+This observation is consistent with the external evaluation results, particularly the low recall for negative sentiment.
+
+The current model is retained as the internship project implementation, and these limitations are documented for future improvement.
 
 ---
 
@@ -719,7 +814,13 @@ It communicates with the Flask backend through REST API requests.
 - Loading and error handling.
 - Responsive layout.
 
+### Live Frontend
+
+[Open AI-Powered Sentiment Analysis](https://ai-powered-sentiment-analysis-two.vercel.app/)
+
 Local frontend and backend integration testing has been completed.
+
+The deployed frontend communicates with the Flask backend hosted on Render.
 
 ---
 
@@ -740,11 +841,13 @@ The project was developed and tested locally using Python 3.14.0.
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 ```
 
+Navigate to the project directory:
+
 ```bash
-cd AI-PoweredSentimentAnalysis
+cd AI_ML_Intern/AI-PoweredSentimentAnalysis
 ```
 
-If the project already exists locally, open the project folder in Visual Studio Code.
+If the project already exists locally, open the AI-PoweredSentimentAnalysis folder in Visual Studio Code.
 
 ### Step 2: Create a Virtual Environment
 
@@ -796,11 +899,10 @@ Python 3.14.0
 
 ### Step 5: Install Dependencies
 
-```bash
-python -m pip install --upgrade pip
-```
+Using pip:
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
@@ -873,7 +975,7 @@ Open:
 frontend/config.js
 ```
 
-Set the local backend URL:
+For local development, set the local backend URL:
 
 ```javascript
 window.APP_CONFIG = {
@@ -881,9 +983,19 @@ window.APP_CONFIG = {
 };
 ```
 
+For production deployment, use:
+
+```javascript
+window.APP_CONFIG = {
+    API_BASE_URL: "https://ai-powered-sentiment-analysis-mb0f.onrender.com"
+};
+```
+
+Do not commit the localhost configuration when updating the production deployment.
+
 ### Step 10: Start the Frontend
 
-Open a new terminal from the project root.
+Open a new terminal from the project root and activate the virtual environment if required.
 
 ```powershell
 cd frontend
@@ -905,16 +1017,28 @@ Alternatively, the frontend can be started using the VS Code Live Server extensi
 
 ## 20. Testing the REST API
 
-### Health Check
+### Local Health Check
 
 ```powershell
 Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/health"
 ```
 
-### Sentiment Prediction
+### Production Health Check
+
+```powershell
+Invoke-RestMethod -Uri "https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/health"
+```
+
+### Local Sentiment Prediction
 
 ```powershell
 Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/predict" -Method Post -ContentType "application/json" -Body '{"review":"I love this product."}' | ConvertTo-Json -Depth 5
+```
+
+### Production Sentiment Prediction
+
+```powershell
+Invoke-RestMethod -Uri "https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/predict" -Method Post -ContentType "application/json" -Body '{"review":"I love this product."}' | ConvertTo-Json -Depth 5
 ```
 
 ### Preprocessing Consistency Test
@@ -939,7 +1063,7 @@ The invalid review test is expected to return HTTP 400.
 
 ## 21. Cloud Deployment
 
-The application is designed for separate frontend and backend deployment.
+The application uses separate frontend and backend deployments.
 
 | Component | Deployment Platform |
 |---|---|
@@ -962,13 +1086,22 @@ flowchart LR
 
 ### Backend Deployment on Render
 
-1. Push the project to a GitHub repository.
-2. Sign in to Render.
-3. Create a new Web Service or use the included Blueprint.
-4. Connect the GitHub repository.
-5. Select the Python runtime.
-6. Keep the service root directory at the repository root.
-7. Configure the following build and start commands.
+The Flask backend and trained machine learning model are hosted on Render.
+
+**Live Backend:**
+
+[https://ai-powered-sentiment-analysis-mb0f.onrender.com](https://ai-powered-sentiment-analysis-mb0f.onrender.com/)
+
+### Render Deployment Configuration
+
+| Setting | Value |
+|---|---|
+| Service Type | Web Service |
+| Runtime | Python |
+| Repository | AI_ML_Intern |
+| Branch | main |
+| Root Directory | AI-PoweredSentimentAnalysis |
+| Health Check Path | /api/health |
 
 **Build command:**
 
@@ -982,19 +1115,13 @@ pip install -r backend/requirements.txt
 gunicorn backend.app:app --bind 0.0.0.0:$PORT
 ```
 
-**Health check path:**
-
-```text
-/api/health
-```
-
-**Python version environment variable:**
+**Recommended Python version environment variable:**
 
 ```text
 PYTHON_VERSION=3.14.0
 ```
 
-Confirm that the selected Render runtime supports this Python version and the project's dependency versions before deployment.
+The selected Render runtime must support the project's Python and dependency versions.
 
 The deployed scikit-learn version should match the version used to serialize the trained model.
 
@@ -1004,11 +1131,9 @@ Ensure that the following model artifact is available in the deployed repository
 models/sentiment_pipeline.joblib
 ```
 
-After deployment, verify the backend using:
+### Production Health Check
 
-```text
-https://YOUR-RENDER-SERVICE.onrender.com/api/health
-```
+[Check Backend Health](https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/health)
 
 Expected response:
 
@@ -1021,54 +1146,69 @@ Expected response:
 
 ### Frontend Deployment on Vercel
 
-1. Copy the deployed Render backend URL.
-2. Open `frontend/config.js`.
-3. Replace the local backend URL with the deployed Render URL.
+The static frontend is hosted on Vercel.
 
-```javascript
-window.APP_CONFIG = {
-    API_BASE_URL: "https://YOUR-RENDER-SERVICE.onrender.com"
-};
-```
+**Live Frontend:**
 
-4. Commit and push the updated configuration to GitHub.
-5. Sign in to Vercel.
-6. Import the GitHub repository.
-7. Configure the frontend project.
+[https://ai-powered-sentiment-analysis-two.vercel.app/](https://ai-powered-sentiment-analysis-two.vercel.app/)
+
+### Vercel Deployment Configuration
 
 | Setting | Value |
 |---|---|
+| Repository | AI_ML_Intern |
+| Branch | main |
 | Framework Preset | Other |
-| Root Directory | frontend |
+| Root Directory | AI-PoweredSentimentAnalysis/frontend |
 | Build Command | Not required |
 | Output Directory | . |
 | Install Command | Not required for static frontend |
 
-8. Deploy the frontend.
-9. Open the deployed website.
-10. Verify sentiment prediction and API integration.
+### Production API Configuration
+
+File:
+
+```text
+frontend/config.js
+```
+
+```javascript
+window.APP_CONFIG = {
+    API_BASE_URL: "https://ai-powered-sentiment-analysis-mb0f.onrender.com"
+};
+```
 
 ### Production CORS Configuration
 
-After deploying the frontend, configure the following environment variable in Render:
+The recommended production CORS environment variable for the Render backend is:
 
 ```text
-CORS_ORIGINS=https://YOUR-VERCEL-PROJECT.vercel.app
+CORS_ORIGINS=https://ai-powered-sentiment-analysis-two.vercel.app
 ```
 
-Replace the placeholder with the actual deployed frontend origin.
+The configured frontend origin should not contain a trailing slash.
 
-This restricts browser cross-origin API access to the configured frontend origin. CORS is not a substitute for API authentication or rate limiting.
+This configuration restricts browser cross-origin API access to the specified frontend origin.
+
+CORS is not a substitute for API authentication or rate limiting.
 
 ### Deployment Status
 
-- Local backend: Tested
-- Local frontend: Tested
-- Local API integration: Tested
-- Render deployment: Pending verification
-- Vercel deployment: Pending verification
+| Component | Status |
+|---|---|
+| Local backend development | Completed |
+| Local frontend development | Completed |
+| Local API testing | Completed |
+| Local frontend integration | Completed |
+| GitHub repository upload | Completed |
+| Render backend deployment | Completed |
+| Vercel frontend deployment | Completed |
+| Live sentiment prediction | Manually tested |
+| Production CORS restriction | Verification pending |
+| Production load testing | Not performed |
+| Production monitoring | Not implemented |
 
-Production deployment URLs will be added after successful deployment and testing.
+The application is deployed and available for demonstration. Prediction accuracy remains subject to the documented model limitations.
 
 ---
 
@@ -1108,11 +1248,20 @@ python backend/evaluate_external.py
 - Removing exact duplicates does not eliminate all semantic similarities.
 - External evaluation uses AI-generated samples rather than independently collected real customer reviews.
 - Negative sentiment classification requires further improvement.
-- The model may struggle with sarcasm, irony, ambiguous expressions, and complex sentences.
+- External negative sentiment recall is only 40%.
+- The model may incorrectly classify negative reviews as Positive or Neutral.
+- Mixed-sentiment reviews containing contrasting expressions such as "but" and "however" may be incorrectly classified.
+- The model may struggle with sarcasm, irony, spelling mistakes, ambiguous expressions, and complex sentences.
+- TF-IDF does not provide deep contextual language understanding.
 - The current preprocessing approach is primarily designed for English text.
 - Predicted confidence scores are not guarantees of prediction correctness.
 - The API does not currently include authentication or rate limiting.
-- Production deployment performance has not yet been verified.
+- Cloud-hosted backend instances may experience cold-start delays.
+- Production load capacity and long-term reliability have not been evaluated.
+
+The project is intended for educational purposes and demonstrates an end-to-end machine learning and full-stack development workflow.
+
+It should not be treated as a fully validated commercial sentiment analysis system.
 
 ---
 
@@ -1122,6 +1271,9 @@ python backend/evaluate_external.py
 - Improve vocabulary coverage.
 - Evaluate the model using independently collected real customer reviews.
 - Improve negative sentiment recall.
+- Include more mixed-sentiment and negation-based training examples.
+- Explore character-level TF-IDF features.
+- Improve handling of spelling mistakes.
 - Explore advanced NLP preprocessing techniques.
 - Compare transformer-based models such as BERT and DistilBERT.
 - Implement multilingual sentiment classification.
@@ -1132,7 +1284,7 @@ python backend/evaluate_external.py
 - Develop sentiment analytics dashboards.
 - Implement API authentication and rate limiting.
 - Add automated unit and integration tests.
-- Implement CI/CD pipelines.
+- Implement automated CI/CD testing pipelines.
 - Add production monitoring and logging.
 
 ---
@@ -1167,6 +1319,7 @@ models/sentiment_pipeline.joblib
 - Check the browser developer console.
 - Verify CORS configuration.
 - Test the `/api/health` endpoint.
+- Check the Render service deployment status.
 
 ### Module Not Found Error
 
@@ -1180,11 +1333,17 @@ Activate the virtual environment and install dependencies:
 python -m pip install -r requirements.txt
 ```
 
+Alternatively:
+
+```bash
+uv pip install -r requirements.txt
+```
+
 ### Flask Development Server Warning
 
 The Flask development server is intended for local development and testing.
 
-Use Gunicorn for production deployment on Render.
+Gunicorn is used for production deployment on Render.
 
 ### Render Cold Start
 
@@ -1192,11 +1351,33 @@ Depending on the selected Render service plan, an idle backend instance may slee
 
 The first request after inactivity may take longer to complete.
 
+Wait for the backend to become available and retry the prediction request.
+
 ### Model Version Compatibility
 
 If the serialized model cannot be loaded, verify that the installed scikit-learn version matches the version used during model training.
 
 Retrain the model in a compatible environment if necessary.
+
+### Incorrect Sentiment Prediction
+
+An incorrect prediction does not necessarily indicate an API or frontend error.
+
+The model may misclassify unfamiliar, ambiguous, negative, or mixed-sentiment reviews due to limited training data and vocabulary coverage.
+
+Refer to the external evaluation report and documented project limitations for further details.
+
+### Production Frontend Using Localhost
+
+Verify that `frontend/config.js` contains the production backend URL:
+
+```javascript
+window.APP_CONFIG = {
+    API_BASE_URL: "https://ai-powered-sentiment-analysis-mb0f.onrender.com"
+};
+```
+
+Commit and push the corrected configuration if necessary.
 
 ---
 
@@ -1212,6 +1393,8 @@ This implementation uses an alternative full-stack architecture consisting of:
 - Vanilla JavaScript
 
 The machine learning workflow, preprocessing, model comparison, hyperparameter tuning, evaluation metrics, and visualizations are retained.
+
+The alternative architecture separates the machine learning backend from the frontend and enables independent cloud deployment of both components.
 
 If Streamlit is a mandatory submission requirement, approval should be obtained from the internship evaluator before submitting this alternative frontend implementation.
 
@@ -1234,19 +1417,43 @@ If Streamlit is a mandatory submission requirement, approval should be obtained 
 - Demonstrate the Flask REST API.
 - Demonstrate frontend sentiment prediction.
 - Explain prediction confidence and probabilities.
+- Demonstrate the live Vercel application.
+- Explain the Render backend deployment.
+- Discuss observed prediction errors.
 - Discuss dataset limitations and future improvements.
+
+### Project Links
+
+| Resource | Link |
+|---|---|
+| Live Application | [Vercel Frontend](https://ai-powered-sentiment-analysis-two.vercel.app/) |
+| Backend API | [Render Backend](https://ai-powered-sentiment-analysis-mb0f.onrender.com/) |
+| Backend Health | [API Health Check](https://ai-powered-sentiment-analysis-mb0f.onrender.com/api/health) |
+| Internal Evaluation | [Evaluation Report](reports/evaluation_report.md) |
+| External Evaluation | [External Evaluation Report](reports/external_evaluation_report.md) |
 
 ---
 
 ## 28. Conclusion
 
-The AI-Powered Sentiment Analysis project demonstrates an end-to-end machine learning workflow, including dataset preparation, natural language processing, feature extraction, model training, hyperparameter tuning, evaluation, model serialization, REST API development, and frontend integration.
+The AI-Powered Sentiment Analysis project demonstrates an end-to-end machine learning workflow, including dataset preparation, natural language processing, feature extraction, model training, hyperparameter tuning, evaluation, model serialization, REST API development, frontend integration, and cloud deployment.
 
-The final TF-IDF and Logistic Regression pipeline achieved 100% accuracy on the internal held-out test dataset and 70% accuracy on a separate AI-generated external test dataset.
+The final TF-IDF and Logistic Regression pipeline achieved:
+
+- 100% accuracy on the internal held-out test dataset.
+- 70% accuracy on a separate AI-generated external test dataset.
+- 97.92% best cross-validation macro F1 score.
+- 68.05% external macro F1 score.
 
 Shared preprocessing was implemented to maintain consistent text normalization across training, external evaluation, and live API predictions.
 
-The results demonstrate the feasibility of automated customer review sentiment classification while highlighting the importance of diverse training data and independent real-world evaluation.
+The Flask backend and trained machine learning model were deployed on Render, while the frontend application was deployed on Vercel.
+
+The deployed application demonstrates real-time sentiment prediction through a web-based interface.
+
+The difference between internal and external evaluation results highlights the importance of diverse training data, independent evaluation, contextual language understanding, and continuous model improvement.
+
+Overall, this project demonstrates the practical integration of machine learning, natural language processing, REST API development, frontend development, and cloud deployment.
 
 ---
 
@@ -1254,12 +1461,12 @@ The results demonstrate the feasibility of automated customer review sentiment c
 
 **Abhinav Pandey**
 
-- B.Tech in Computer Science and Engineering
-- AI/ML Intern
+- Education: B.Tech in Computer Science and Engineering
+- Role: AI/ML Intern
 - Organization: 3Skill Intern Growth
 - Project: AI-Powered Sentiment Analysis
 - Internship Project: Month 2
 
 ---
 
-Developed as part of an AI/ML internship project to demonstrate practical machine learning, natural language processing, REST API development, and full-stack application integration.
+Developed as part of an AI/ML internship project to demonstrate practical machine learning, natural language processing, REST API development, full-stack application integration, and cloud deployment.
