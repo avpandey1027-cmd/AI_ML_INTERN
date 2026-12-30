@@ -1,0 +1,62 @@
+
+review_text,sentiment
+"The headphones fit comfortably and the sound is amazing",Positive
+"I am impressed with the overall build quality",Positive
+"The battery lasts much longer than I expected",Positive
+"Customer support resolved my issue within minutes",Positive
+"This purchase was definitely worth the money",Positive
+"The fabric feels soft and comfortable",Positive
+"The installation process was surprisingly easy",Positive
+"I would happily recommend this product to my friends",Positive
+"The camera captures beautiful pictures even at night",Positive
+"Everything works smoothly without any problems",Positive
+"The seller exceeded my expectations",Positive
+"The shoes are incredibly comfortable for long walks",Positive
+"The food arrived fresh and tasted delicious",Positive
+"I love how quickly this device responds",Positive
+"The packaging protected the product perfectly",Positive
+"This has made my daily work much easier",Positive
+"The replacement service was excellent",Positive
+"I have been using it for weeks and absolutely love it",Positive
+"The performance is outstanding for this price",Positive
+"I am very satisfied with my purchase",Positive
+"The device stopped charging after two days",Negative
+"The material feels cheap and uncomfortable",Negative
+"I regret spending money on this item",Negative
+"The seller ignored all my complaints",Negative
+"The screen freezes whenever I open an application",Negative
+"The package arrived with several damaged parts",Negative
+"The food was cold and tasted terrible",Negative
+"The battery barely lasts for an hour",Negative
+"The product looks nothing like the advertised pictures",Negative
+"I had a frustrating experience with customer service",Negative
+"The shoes caused pain after a short walk",Negative
+"The installation instructions were extremely confusing",Negative
+"The application crashes repeatedly",Negative
+"The delivery was delayed without any explanation",Negative
+"The sound quality is disappointing",Negative
+"The replacement product was also defective",Negative
+"I expected much better quality for this price",Negative
+"The buttons stopped responding within a week",Negative
+"This product has been a complete waste of money",Negative
+"I would never purchase from this seller again",Negative
+"The package contains a charger and a user manual",Neutral
+"The device is available in three different colors",Neutral
+"I placed my order on Monday afternoon",Neutral
+"The product weighs approximately two kilograms",Neutral
+"The screen measures six inches diagonally",Neutral
+"The application requires an internet connection",Neutral
+"The store opens at nine in the morning",Neutral
+"The product was manufactured in India",Neutral
+"The box contains four separate components",Neutral
+"The payment was made using a debit card",Neutral
+"The device supports Bluetooth connectivity",Neutral
+"The delivery address was updated yesterday",Neutral
+"The shirt is available in multiple sizes",Neutral
+"The battery capacity is five thousand milliamp hours",Neutral
+"The order number is printed on the receipt",Neutral
+"The package was delivered to my office",Neutral
+"The software version is displayed in the settings menu",Neutral
+"The warranty period is twelve months",Neutral
+"The product requires two AA batteries",Neutral
+"The invoice was sent to my registered email address",Neutral

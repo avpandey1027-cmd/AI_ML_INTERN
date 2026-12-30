@@ -1,0 +1,61 @@
+original_review,sentiment,predicted_sentiment,confidence,correct_prediction
+The headphones fit comfortably and the sound is amazing,Positive,Positive,0.3712020686353145,True
+I am impressed with the overall build quality,Positive,Positive,0.5266635372232816,True
+The battery lasts much longer than I expected,Positive,Positive,0.4186895821378232,True
+Customer support resolved my issue within minutes,Positive,Positive,0.3496032899147405,True
+This purchase was definitely worth the money,Positive,Negative,0.4245319202833065,False
+The fabric feels soft and comfortable,Positive,Positive,0.4085817735071963,True
+The installation process was surprisingly easy,Positive,Positive,0.48704088233358944,True
+I would happily recommend this product to my friends,Positive,Positive,0.45871215269123927,True
+The camera captures beautiful pictures even at night,Positive,Neutral,0.40763474976895653,False
+Everything works smoothly without any problems,Positive,Positive,0.3792123712117745,True
+The seller exceeded my expectations,Positive,Positive,0.40002485522955367,True
+The shoes are incredibly comfortable for long walks,Positive,Positive,0.38763514324783277,True
+The food arrived fresh and tasted delicious,Positive,Negative,0.3559148509132742,False
+I love how quickly this device responds,Positive,Positive,0.3532468394459569,True
+The packaging protected the product perfectly,Positive,Neutral,0.3858771953020278,False
+This has made my daily work much easier,Positive,Negative,0.37798203383592033,False
+The replacement service was excellent,Positive,Positive,0.4053639879844853,True
+I have been using it for weeks and absolutely love it,Positive,Positive,0.3656322282430882,True
+The performance is outstanding for this price,Positive,Positive,0.4300972763854901,True
+I am very satisfied with my purchase,Positive,Positive,0.5177683993194186,True
+The device stopped charging after two days,Negative,Neutral,0.4025464627921889,False
+The material feels cheap and uncomfortable,Negative,Negative,0.3922805079475225,True
+I regret spending money on this item,Negative,Negative,0.3728355397056759,True
+The seller ignored all my complaints,Negative,Neutral,0.39113289018702646,False
+The screen freezes whenever I open an application,Negative,Neutral,0.43139807235453165,False
+The package arrived with several damaged parts,Negative,Negative,0.41420135826661153,True
+The food was cold and tasted terrible,Negative,Positive,0.37436468485062724,False
+The battery barely lasts for an hour,Negative,Positive,0.3729844882727944,False
+The product looks nothing like the advertised pictures,Negative,Neutral,0.40603795783559876,False
+I had a frustrating experience with customer service,Negative,Negative,0.48461382588783836,True
+The shoes caused pain after a short walk,Negative,Negative,0.36330170021242847,True
+The installation instructions were extremely confusing,Negative,Negative,0.41875744384713864,True
+The application crashes repeatedly,Negative,Neutral,0.43139807235453165,False
+The delivery was delayed without any explanation,Negative,Positive,0.389176457697251,False
+The sound quality is disappointing,Negative,Positive,0.38985786995400673,False
+The replacement product was also defective,Negative,Neutral,0.38101539655401595,False
+I expected much better quality for this price,Negative,Negative,0.42688112474849554,True
+The buttons stopped responding within a week,Negative,Neutral,0.4112731904362795,False
+This product has been a complete waste of money,Negative,Negative,0.3768021028807056,True
+I would never purchase from this seller again,Negative,Neutral,0.341742509030161,False
+The package contains a charger and a user manual,Neutral,Neutral,0.5289226064700994,True
+The device is available in three different colors,Neutral,Neutral,0.5423539710922459,True
+I placed my order on Monday afternoon,Neutral,Neutral,0.48384224314715396,True
+The product weighs approximately two kilograms,Neutral,Neutral,0.5086790400183694,True
+The screen measures six inches diagonally,Neutral,Neutral,0.40763474976895653,True
+The application requires an internet connection,Neutral,Neutral,0.5195598979399842,True
+The store opens at nine in the morning,Neutral,Neutral,0.4809491162628892,True
+The product was manufactured in India,Neutral,Neutral,0.5027463223690427,True
+The box contains four separate components,Neutral,Neutral,0.44725300730026046,True
+The payment was made using a debit card,Neutral,Positive,0.34546047156512477,False
+The device supports Bluetooth connectivity,Neutral,Neutral,0.43038090791325634,True
+The delivery address was updated yesterday,Neutral,Neutral,0.46648586191565555,True
+The shirt is available in multiple sizes,Neutral,Neutral,0.5178811722975272,True
+The battery capacity is five thousand milliamp hours,Neutral,Neutral,0.34746887751834027,True
+The order number is printed on the receipt,Neutral,Neutral,0.4693826126893283,True
+The package was delivered to my office,Neutral,Neutral,0.4969140108200995,True
+The software version is displayed in the settings menu,Neutral,Neutral,0.4149589624566025,True
+The warranty period is twelve months,Neutral,Neutral,0.404873792460546,True
+The product requires two AA batteries,Neutral,Neutral,0.5153050104238087,True
+The invoice was sent to my registered email address,Neutral,Neutral,0.3602876054314596,True
